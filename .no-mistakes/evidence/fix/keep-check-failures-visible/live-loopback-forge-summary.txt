@@ -1,0 +1,10 @@
+Live loopback forge validation
+
+Scenarios: 4 total, 4 passed, 0 failed.
+Exact test names and outcomes:
+- same-producer-rerun-merges-and-parks: PASS — the real merge command merged, and the real park gate returned clean
+- different-app-does-not-supersede: PASS — the real merge command refused, and the real park gate retained the failure
+- different-workflow-does-not-supersede: PASS — the real merge command refused, and the real park gate retained the failure
+- unreadable-producer-does-not-supersede: PASS — the real merge command refused, and the real park gate retained the failure
+
+Each scenario drove `$WORKSPACE/bin/fm-pr-merge.sh` and `$WORKSPACE/bin/fm-park.sh gate` against a disposable loopback forge. No PR comments were posted.
