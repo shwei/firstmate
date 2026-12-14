@@ -1,0 +1,7 @@
+fm_pr_github_read_record_with_gh (target), exit 0: the stand-in accepted PR 7 for 2026/2026 with JSON strings owner and repo and JSON integer number. The reader returned OPEN, merged=false.
+fm_pr_github_read_record_with_gh (base), exit 1: the stand-in rejected JSON integers for owner and repo; number was a JSON integer.
+gh api graphql (negative control), exit 1: the stand-in rejected a JSON string for number even with valid string owner and repo.
+snapshot, exit 0: the stand-in accepted string owner and repo and integer number; the park reader returned open, successful CI, and no missing required checks.
+read_pr, exit 0: the stand-in accepted string owner and repo and integer number on the checks query and both suite pages. The continuation also sent a string suiteCursor. The health reader retained the checks and both suite results.
+github_read_outcome_with_gh, exit 0: the stand-in accepted string owner and repo and integer number. The reader reported OPEN, merged=false, and queued=true.
+fm-gh-graphql-string-vars.test.sh, target exit 0 and base exit 1: the isolated regression accepted the target arguments and rejected the base arguments.
